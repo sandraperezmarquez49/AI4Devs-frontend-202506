@@ -25,8 +25,21 @@ export class Candidate {
         this.email = data.email;
         this.phone = data.phone;
         this.address = data.address;
-        this.educations = data.educations || [];
-        this.workExperiences = data.workExperiences || [];
+        
+        // Convertir fechas en educations
+        this.educations = (data.educations || []).map((edu: any) => ({
+            ...edu,
+            startDate: edu.startDate,
+            endDate: edu.endDate
+        }));
+        
+        // Convertir fechas en workExperiences
+        this.workExperiences = (data.workExperiences || []).map((exp: any) => ({
+            ...exp,
+            startDate: exp.startDate,
+            endDate: exp.endDate
+        }));
+        
         this.resumes = data.resumes || [];
         this.applications = data.applications || [];
     }
@@ -47,8 +60,8 @@ export class Candidate {
                 create: this.educations.map(edu => ({
                     institution: edu.institution,
                     title: edu.title,
-                    startDate: edu.startDate,
-                    endDate: edu.endDate
+                    startDate: new Date(edu.startDate),
+                    endDate: edu.endDate ? new Date(edu.endDate) : undefined
                 }))
             };
         }
@@ -60,8 +73,8 @@ export class Candidate {
                     company: exp.company,
                     position: exp.position,
                     description: exp.description,
-                    startDate: exp.startDate,
-                    endDate: exp.endDate
+                    startDate: new Date(exp.startDate),
+                    endDate: exp.endDate ? new Date(exp.endDate) : undefined
                 }))
             };
         }

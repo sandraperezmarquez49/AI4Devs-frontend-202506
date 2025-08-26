@@ -1,0 +1,219 @@
+/* Estilos responsivos para PositionProcessPage */
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  min-height: 70vh;
+}
+
+.position-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #000;
+  margin: 0;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+  padding: 8px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  transition: background-color 0.2s ease;
+}
+
+.back-button:hover {
+  background-color: #f0f0f0;
+}
+
+.column-header {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  margin: 0 0 16px 0;
+  padding: 12px;
+  background: #e8e8e8;
+  border-radius: 6px;
+}
+
+.candidate-card {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.candidate-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.candidate-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+  flex: 1;
+}
+
+.rating-dots {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-start;
+}
+
+.rating-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  transition: background-color 0.2s ease;
+}
+
+.rating-dot.active {
+  background-color: #4CAF50;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .position-title {
+    font-size: 24px;
+  }
+  
+  .column-header {
+    font-size: 16px;
+    padding: 10px;
+  }
+  
+  .candidate-card {
+    padding: 12px;
+  }
+  
+  .candidate-name {
+    font-size: 14px;
+  }
+  
+  .rating-dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .position-title {
+    font-size: 20px;
+  }
+  
+  .back-button {
+    font-size: 20px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  
+  .column-header {
+    font-size: 14px;
+    padding: 8px;
+  }
+  
+  .candidate-card {
+    padding: 10px;
+  }
+  
+  .candidate-name {
+    font-size: 13px;
+  }
+  
+  .rating-dot {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .rating-dots {
+    gap: 2px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .kanban-board {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Estilos para modo de edición */
+.candidate-card.editable {
+  cursor: grab;
+  transition: all 0.2s ease;
+}
+
+.candidate-card.editable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.candidate-card.editable:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.candidate-card.editable.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+/* Estilos para zonas de drop */
+.kanban-board > div {
+  transition: all 0.2s ease;
+}
+
+.kanban-board > div:hover {
+  background-color: #f0f0f0;
+}
+
+.kanban-board > div.drag-over {
+  background-color: #e3f2fd;
+  border: 2px dashed #2196f3;
+}
+
+/* Indicadores visuales para modo edición */
+.edit-mode-indicator {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(33, 150, 243, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

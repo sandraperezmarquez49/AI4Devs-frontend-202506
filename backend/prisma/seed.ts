@@ -26,7 +26,7 @@ async function main() {
   // Create Positions
   const position1 = await prisma.position.create({
     data: {
-      title: 'Senior Full-Stack Engineer',
+      title: 'Senior Backend Engineer',
       description: 'Develop and maintain software applications.',
       status: 'Open',
       isVisible: true,
@@ -48,23 +48,137 @@ async function main() {
 
   const position2 = await prisma.position.create({
     data: {
-      title: 'Data Scientist',
-      description: 'Analyze and interpret complex data.',
+      title: 'Junior Android Engineer',
+      description: 'Develop Android applications and mobile solutions.',
       status: 'Open',
       isVisible: true,
       location: 'Remote',
-      jobDescription: 'Data analysis and machine learning',
+      jobDescription: 'Android development with Java and Kotlin',
       companyId: company1.id,
       interviewFlowId: interviewFlow2.id,
-      salaryMin: 60000,
-      salaryMax: 90000,
+      salaryMin: 45000,
+      salaryMax: 70000,
+      employmentType: 'Full-time',
+      benefits: 'Health insurance, 401k, Paid time off',
+      contactInfo: 'hr@lti.com',
+      requirements: '1+ years of Android development, proficiency in Java/Kotlin, Android SDK',
+      responsibilities: 'Develop and maintain Android applications.',
+      companyDescription: 'LTI is a leading HR solutions provider.',
+      applicationDeadline: new Date('2024-12-31')
+    },
+  });
+
+  // Crear flujo de entrevista para posiciones adicionales
+  const interviewFlow3 = await prisma.interviewFlow.create({
+    data: {
+      description: 'Product management interview process',
+    },
+  });
+
+  const interviewFlow4 = await prisma.interviewFlow.create({
+    data: {
+      description: 'Frontend development interview process',
+    },
+  });
+
+  const interviewFlow5 = await prisma.interviewFlow.create({
+    data: {
+      description: 'DevOps interview process',
+    },
+  });
+
+  const interviewFlow6 = await prisma.interviewFlow.create({
+    data: {
+      description: 'UX design interview process',
+    },
+  });
+
+  // Crear posiciones adicionales del mock del frontend
+  const position3 = await prisma.position.create({
+    data: {
+      title: 'Product Manager',
+      description: 'Lead product development and strategy.',
+      status: 'Open',
+      isVisible: true,
+      location: 'Remote',
+      jobDescription: 'Product management and strategy',
+      companyId: company1.id,
+      interviewFlowId: interviewFlow3.id,
+      salaryMin: 70000,
+      salaryMax: 100000,
       employmentType: 'Full-time',
       benefits: 'Health insurance, 401k, Paid time off, Stock options',
       contactInfo: 'hr@lti.com',
-      requirements: 'Master degree in Data Science or related field, proficiency in Python and R',
-      responsibilities: 'Analyze data sets to derive business insights and develop predictive models.',
+      requirements: '5+ years of product management experience, strong analytical skills',
+      responsibilities: 'Define product vision, roadmap, and strategy.',
       companyDescription: 'LTI is a leading HR solutions provider.',
-      applicationDeadline: new Date('2024-12-31')
+      applicationDeadline: new Date('2024-07-31')
+    },
+  });
+
+  const position4 = await prisma.position.create({
+    data: {
+      title: 'Frontend Developer',
+      description: 'Develop user interfaces and frontend applications.',
+      status: 'Open',
+      isVisible: true,
+      location: 'Remote',
+      jobDescription: 'Frontend development with React and modern frameworks',
+      companyId: company1.id,
+      interviewFlowId: interviewFlow4.id,
+      salaryMin: 50000,
+      salaryMax: 80000,
+      employmentType: 'Full-time',
+      benefits: 'Health insurance, 401k, Paid time off',
+      contactInfo: 'hr@lti.com',
+      requirements: '3+ years of frontend development, proficiency in React, TypeScript',
+      responsibilities: 'Build responsive and accessible user interfaces.',
+      companyDescription: 'LTI is a leading HR solutions provider.',
+      applicationDeadline: new Date('2024-10-15')
+    },
+  });
+
+  const position5 = await prisma.position.create({
+    data: {
+      title: 'DevOps Engineer',
+      description: 'Manage infrastructure and deployment processes.',
+      status: 'Open',
+      isVisible: true,
+      location: 'Remote',
+      jobDescription: 'DevOps and infrastructure management',
+      companyId: company1.id,
+      interviewFlowId: interviewFlow5.id,
+      salaryMin: 60000,
+      salaryMax: 90000,
+      employmentType: 'Full-time',
+      benefits: 'Health insurance, 401k, Paid time off',
+      contactInfo: 'hr@lti.com',
+      requirements: '3+ years of DevOps experience, knowledge of AWS, Docker, Kubernetes',
+      responsibilities: 'Automate deployment processes and manage cloud infrastructure.',
+      companyDescription: 'LTI is a leading HR solutions provider.',
+      applicationDeadline: new Date('2024-09-30')
+    },
+  });
+
+  const position6 = await prisma.position.create({
+    data: {
+      title: 'UX Designer',
+      description: 'Design user experiences and interfaces.',
+      status: 'Open',
+      isVisible: true,
+      location: 'Remote',
+      jobDescription: 'User experience and interface design',
+      companyId: company1.id,
+      interviewFlowId: interviewFlow6.id,
+      salaryMin: 55000,
+      salaryMax: 85000,
+      employmentType: 'Full-time',
+      benefits: 'Health insurance, 401k, Paid time off',
+      contactInfo: 'hr@lti.com',
+      requirements: '3+ years of UX design experience, proficiency in Figma, Sketch',
+      responsibilities: 'Create user-centered design solutions and prototypes.',
+      companyDescription: 'LTI is a leading HR solutions provider.',
+      applicationDeadline: new Date('2024-11-20')
     },
   });
 
@@ -237,6 +351,97 @@ async function main() {
       interviewFlowId: interviewFlow1.id,
       interviewTypeId: interviewType3.id,
       name: 'Manager Interview',
+      orderIndex: 3,
+    },
+  });
+
+  // Crear pasos de entrevista para las nuevas posiciones
+  const interviewStep4 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow2.id,
+      interviewTypeId: interviewType1.id,
+      name: 'Initial Screening',
+      orderIndex: 1,
+    },
+  });
+
+  const interviewStep5 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow2.id,
+      interviewTypeId: interviewType2.id,
+      name: 'Technical Interview',
+      orderIndex: 2,
+    },
+  });
+
+  const interviewStep6 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow3.id,
+      interviewTypeId: interviewType1.id,
+      name: 'HR Interview',
+      orderIndex: 1,
+    },
+  });
+
+  const interviewStep7 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow3.id,
+      interviewTypeId: interviewType3.id,
+      name: 'Product Review',
+      orderIndex: 2,
+    },
+  });
+
+  const interviewStep8 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow4.id,
+      interviewTypeId: interviewType1.id,
+      name: 'Initial Screening',
+      orderIndex: 1,
+    },
+  });
+
+  const interviewStep9 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow4.id,
+      interviewTypeId: interviewType2.id,
+      name: 'Frontend Technical Interview',
+      orderIndex: 2,
+    },
+  });
+
+  const interviewStep10 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow5.id,
+      interviewTypeId: interviewType1.id,
+      name: 'Initial Screening',
+      orderIndex: 1,
+    },
+  });
+
+  const interviewStep11 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow5.id,
+      interviewTypeId: interviewType2.id,
+      name: 'DevOps Technical Interview',
+      orderIndex: 2,
+    },
+  });
+
+  const interviewStep12 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow6.id,
+      interviewTypeId: interviewType1.id,
+      name: 'Initial Screening',
+      orderIndex: 1,
+    },
+  });
+
+  const interviewStep13 = await prisma.interviewStep.create({
+    data: {
+      interviewFlowId: interviewFlow6.id,
+      interviewTypeId: interviewType2.id,
+      name: 'Portfolio Review',
       orderIndex: 2,
     },
   });

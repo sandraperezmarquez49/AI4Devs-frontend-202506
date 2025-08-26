@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Form, Button, Alert, InputGroup, FormControl, Card, Container, Row, Col } from 'react-bootstrap';
+import { Form, Button, Alert, FormControl, Card, Container, Row, Col } from 'react-bootstrap';
 import { Trash } from 'react-bootstrap-icons';
 import FileUploader from './FileUploader';
 import DatePicker from 'react-datepicker';
@@ -93,7 +93,21 @@ const AddCandidateForm = () => {
                 throw new Error('Error al enviar datos del candidato');
             }
         } catch (error) {
-            setError('Error al añadir candidato: ' + error.message);
+            let errorMessage = 'Error al añadir candidato: ';
+            
+            if (error.message.includes('Invalid address')) {
+                errorMessage += 'La dirección es demasiado larga (máximo 100 caracteres)';
+            } else if (error.message.includes('Invalid email')) {
+                errorMessage += 'El correo electrónico no es válido';
+            } else if (error.message.includes('Invalid phone')) {
+                errorMessage += 'El número de teléfono no es válido (formato: 6XXXXXXXX o 7XXXXXXXX)';
+            } else if (error.message.includes('Invalid name')) {
+                errorMessage += 'El nombre o apellido no es válido';
+            } else {
+                errorMessage += error.message;
+            }
+            
+            setError(errorMessage);
             setSuccessMessage('');
         }
     };
@@ -145,13 +159,17 @@ const AddCandidateForm = () => {
                                 />
                             </Form.Group>
                             <Form.Group controlId="address">
-                                <Form.Label>Dirección</Form.Label>
+                                <Form.Label>Dirección (máximo 100 caracteres)</Form.Label>
                                 <Form.Control
                                     type="text"
                                     name="address"
+                                    maxLength={100}
                                     onChange={(e) => setCandidate({ ...candidate, address: e.target.value })}
                                     className="form-control shadow-sm"
                                 />
+                                <Form.Text className="text-muted">
+                                    {candidate.address.length}/100 caracteres
+                                </Form.Text>
                             </Form.Group>
                         </Col>
                         <Col md={6}>

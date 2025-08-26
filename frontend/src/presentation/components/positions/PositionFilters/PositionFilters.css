@@ -1,0 +1,127 @@
+@import '../../../styles/variables.css';
+
+.position-filters {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-5);
+  margin-bottom: var(--spacing-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+
+.position-filters__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-4);
+  align-items: end;
+}
+
+.position-filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.position-filters__label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--gray-700);
+  margin: 0;
+}
+
+.position-filters__input,
+.position-filters__select {
+  padding: var(--spacing-3);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  background: white;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.position-filters__input:focus,
+.position-filters__select:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px var(--primary-blue-light);
+}
+
+.position-filters__input::placeholder {
+  color: var(--gray-400);
+}
+
+.position-filters__select {
+  cursor: pointer;
+}
+
+.position-filters__actions {
+  display: flex;
+  align-items: end;
+}
+
+.position-filters__clear-button {
+  white-space: nowrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .position-filters {
+    padding: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .position-filters__row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+
+  .position-filters__actions {
+    justify-content: center;
+    margin-top: var(--spacing-2);
+  }
+
+  .position-filters__clear-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .position-filters {
+    padding: var(--spacing-3);
+  }
+
+  .position-filters__input,
+  .position-filters__select {
+    padding: var(--spacing-2);
+    font-size: var(--font-size-sm);
+  }
+
+  .position-filters__label {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* Animation for filter changes */
+.position-filters {
+  transition: all 0.3s ease;
+}
+
+.position-filters__input:valid,
+.position-filters__select:valid {
+  border-color: var(--status-filled);
+}
+
+/* Hover effects */
+.position-filters__input:hover,
+.position-filters__select:hover {
+  border-color: var(--gray-400);
+}
+
+/* Estados de los campos */
+.position-filters__input:disabled,
+.position-filters__select:disabled {
+  background-color: var(--gray-100);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
